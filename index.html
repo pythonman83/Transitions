@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Démonstration complète des transitions et transformations CSS3 : transform, transition, scale, rotate, translate avec effet hover. Guide visuel interactif pour créer des animations CSS modernes et fluides.">
+    <meta name="keywords" content="CSS3 transitions, CSS transform, scale, rotate, translate, hover effects, animations CSS, transition timing, ease, développement web">
+    <meta name="author" content="MODE 83 - Centre de Formation Numérique">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.mode83.fr/css-transitions-demo">
+    <meta property="og:title" content="CSS3 Transitions et Transform - Animations et Effets Hover">
+    <meta property="og:description" content="Guide visuel complet des transitions et transformations CSS3 : scale, rotate, translate, timing functions et effets hover interactifs">
+    <meta property="og:image" content="https://www.mode83.fr/images/css-transitions-demo.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.mode83.fr/css-transitions-demo">
+    <meta property="twitter:title" content="CSS3 Transitions et Transform - Animations et Effets Hover">
+    <meta property="twitter:description" content="Maîtrisez les animations CSS3 avec transform, transition et les effets hover">
+    <meta property="twitter:image" content="https://www.mode83.fr/images/css-transitions-demo.jpg">
+    
+    <!-- Structured Data JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "CSS3 Transitions et Transform - Guide Complet",
+        "description": "Guide visuel interactif des transitions et transformations CSS3 incluant transform, transition, scale, rotate, translate et timing functions",
+        "author": {
+            "@type": "Organization",
+            "name": "MODE 83",
+            "url": "https://www.mode83.fr"
+        },
+        "datePublished": "2025-01-06",
+        "dateModified": "2025-01-06",
+        "inLanguage": "fr-FR",
+        "proficiencyLevel": "Intermediate"
+    }
+    </script>
+    
+    <link rel="canonical" href="https://www.mode83.fr/css-transitions-demo">
+    <title>CSS3 Transitions : transform, scale, rotate, transition timing | MODE 83</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .demo-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            margin-top: 20px;
+        }
+        
+        .properties-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .properties-info code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #e83e8c;
+            font-weight: bold;
+        }
+        
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .code-block .keyword {
+            color: #c678dd;
+        }
+        
+        .code-block .property {
+            color: #e06c75;
+        }
+        
+        .code-block .value {
+            color: #98c379;
+        }
+        
+        .code-block .comment {
+            color: #5c6370;
+        }
+        
+        .code-block .pseudo {
+            color: #d19a66;
+        }
+        
+        .demo-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            margin: 20px 0;
+            min-height: 250px;
+        }
+        
+        .demo-label {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        
+        /* Bouton de base avec transition */
+        .button-base {
+            background: #3b82f6;
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transform: scale(1);
+            transition: all 0.3s ease;
+        }
+        
+        .button-base:hover {
+            background: #06b6d4;
+            transform: scale(1.05);
+        }
+        
+        /* Variations de scale */
+        .button-scale-small:hover {
+            transform: scale(0.95);
+        }
+        
+        .button-scale-medium:hover {
+            transform: scale(1.05);
+        }
+        
+        .button-scale-large:hover {
+            transform: scale(1.15);
+        }
+        
+        .button-scale-xlarge:hover {
+            transform: scale(1.3);
+        }
+        
+        /* Transform: rotate */
+        .button-rotate {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transition: all 0.4s ease;
+        }
+        
+        .button-rotate:hover {
+            transform: rotate(5deg) scale(1.05);
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.4);
+        }
+        
+        /* Transform: translate */
+        .button-translate {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .button-translate:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(79, 172, 254, 0.4);
+        }
+        
+        /* Transform: skew */
+        .button-skew {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .button-skew:hover {
+            transform: skewX(-5deg);
+        }
+        
+        /* Timing functions */
+        .button-linear {
+            background: #8b5cf6;
+            transition: all 0.5s linear;
+        }
+        
+        .button-linear:hover {
+            transform: translateX(50px);
+        }
+        
+        .button-ease {
+            background: #ec4899;
+            transition: all 0.5s ease;
+        }
+        
+        .button-ease:hover {
+            transform: translateX(50px);
+        }
+        
+        .button-ease-in {
+            background: #f59e0b;
+            transition: all 0.5s ease-in;
+        }
+        
+        .button-ease-in:hover {
+            transform: translateX(50px);
+        }
+        
+        .button-ease-out {
+            background: #10b981;
+            transition: all 0.5s ease-out;
+        }
+        
+        .button-ease-out:hover {
+            transform: translateX(50px);
+        }
+        
+        .button-ease-in-out {
+            background: #06b6d4;
+            transition: all 0.5s ease-in-out;
+        }
+        
+        .button-ease-in-out:hover {
+            transform: translateX(50px);
+        }
+        
+        /* Transitions multiples */
+        .button-multi {
+            background: #3b82f6;
+            color: white;
+            border: 3px solid transparent;
+            transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .button-multi:hover {
+            background: #8b5cf6;
+            transform: scale(1.1) rotate(3deg);
+            border-color: #fbbf24;
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.5);
+        }
+        
+        /* Effets avancés */
+        .button-glow {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .button-glow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.6);
+        }
+        
+        .button-pulse {
+            background: #ef4444;
+            animation: pulse 2s infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .button-pulse:hover {
+            animation: none;
+            transform: scale(1.1);
+            background: #dc2626;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+        }
+        
+        .button-slide {
+            background: #14b8a6;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .button-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .button-slide:hover::before {
+            left: 100%;
+        }
+        
+        .button-slide:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.4);
+        }
+        
+        .button-3d {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 6px 0 #92400e;
+            transition: all 0.1s ease;
+            position: relative;
+            top: 0;
+        }
+        
+        .button-3d:hover {
+            top: 3px;
+            box-shadow: 0 3px 0 #92400e;
+        }
+        
+        .button-3d:active {
+            top: 6px;
+            box-shadow: 0 0 0 #92400e;
+        }
+        
+        /* Cards avec transitions */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            max-width: 300px;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .visual-guide {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .interactive-hint {
+            text-align: center;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .page-footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+        
+        .page-footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .page-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .demo-container {
+                padding: 20px;
+            }
+            
+            .button-base,
+            .button-linear,
+            .button-ease,
+            .button-ease-in,
+            .button-ease-out,
+            .button-ease-in-out {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .button-linear:hover,
+            .button-ease:hover,
+            .button-ease-in:hover,
+            .button-ease-out:hover,
+            .button-ease-in-out:hover {
+                transform: translateX(20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <h1>CSS3 Transitions et transformations</h1>
+        <p class="subtitle">Maîtrisez transform, transition, scale, rotate et les effets hover interactifs</p>
+    </header>
+    
+    <main>
+        <!-- Introduction -->
+        <section class="demo-section">
+            <h2>Introduction aux transitions CSS3</h2>
+            <p>
+                Les <strong>transitions CSS3</strong> permettent de créer des animations fluides et élégantes lors des changements d'état 
+                des éléments HTML. <br> Combinées avec la propriété <strong>transform</strong>, elles offrent un contrôle précis sur les 
+                animations sans JavaScript, améliorant l'expérience utilisateur et l'interactivité de vos interfaces web.
+            </p>
+            <div class="visual-guide">
+                <strong>🎯 Concepts clés :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>transition</strong> : Contrôle la durée, le timing et les propriétés animées</li>
+                    <li><strong>transform</strong> : Applique des transformations 2D/3D (scale, rotate, translate, skew)</li>
+                    <li><strong>:hover</strong> : Pseudo-classe déclenchant l'effet au survol de la souris</li>
+                    <li><strong>timing functions</strong> : Contrôlent l'accélération de l'animation (ease, linear, etc.)</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Démonstration de base -->
+        <section class="demo-section">
+            <h2>1. Transition et transform de base</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Propriétés CSS de base">
+                <p><strong>Propriétés CSS appliquées :</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>background</code> : Couleur de fond qui change au survol</li>
+                    <li><code>transform: scale()</code> : Agrandissement ou réduction de l'élément</li>
+                    <li><code>transition: all 0.3s ease</code> : Animation fluide de toutes les propriétés en 0.3 secondes</li>
+                    <li><code>:hover</code> : État déclenché au survol de la souris</li>
+                </ul>
+            </div>
+            
+            <h3>Code CSS</h3>
+            <div class="code-block">
+              <pre>
+<span class="keyword">.button</span> {
+  <span class="property">background</span>: <span class="value">#3b82f6</span>;
+  <span class="property">transform</span>: <span class="value">scale(1)</span>;
+  <span class="property">transition</span>: <span class="value">all 0.3s ease</span>;
+  <span class="comment">/* ou transition: transform 0.3s ease, background 0.3s ease; */</span>
+}
+
+<span class="keyword">.button</span><span class="pseudo">:hover</span> {
+  <span class="property">background</span>: <span class="value">#06b6d4</span>;
+  <span class="property">transform</span>: <span class="value">scale(1.05)</span>;
+}
+            
+</pre>
+</div>
+            
+            <p class="interactive-hint">👇 Survolez le bouton pour voir l'effet</p>
+            
+            <div class="demo-container" role="region" aria-label="Démonstration bouton avec transition">
+                <div>
+                    <button class="button-base" aria-label="Bouton avec effet de transition">
+                        Survolez-moi !
+                    </button>
+                    <p class="demo-label">Effet : scale(1.05) + changement de couleur</p>
+                </div>
+            </div>
+            
+            <div class="note">
+                <strong>Note :</strong> La propriété <code>transition: all 0.3s ease</code> anime TOUTES les propriétés CSS qui changent. <br> 
+                Pour optimiser les performances, spécifiez uniquement les propriétés nécessaires : 
+                <code>transition: transform 0.3s ease, background 0.3s ease;</code>
+            </div>
+        </section>
+        
+        <!-- Transform: scale -->
+        <section class="demo-section">
+            <h2>2. Transform : scale() - Agrandissement et réduction</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Explication scale">
+                <p><strong>transform: scale()</strong> : Change la taille d'un élément sans affecter le layout.</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>scale(1)</code> - Taille normale (100%)</li>
+                    <li><code>scale(0.95)</code> - Réduit à 95%</li>
+                    <li><code>scale(1.05)</code> - Agrandit à 105%</li>
+                    <li><code>scale(1.5)</code> - Agrandit à 150%</li>
+                    <li><code>scale(0.5, 1.5)</code> - Scale différent sur X et Y</li>
+                </ul>
+            </div>
+            
+            <h3>Différentes Valeurs de scale</h3>
+            <div class="code-block">
+              <pre>
+<span class="keyword">.button-small</span><span class="pseudo">:hover</span> {
+  <span class="property">transform</span>: <span class="value">scale(0.95)</span>; <span class="comment">/* Réduit */</span>
+}
+
+<span class="keyword">.button-medium</span><span class="pseudo">:hover</span> {
+  <span class="property">transform</span>: <span class="value">scale(1.05)</span>; <span class="comment">/* Légère augmentation */</span>
+}
+
+<span class="keyword">.button-large</span><span class="pseudo">:hover</span> {
+  <span class="property">transform</span>: <span class="value">scale(1.15)</span>; <span class="comment">/* Augmentation notable */</span>
+}
+  </pre>          
+</div>
+            
+            <p class="interactive-hint">👇 Survolez chaque bouton pour comparer les effets</p>
+            
+            <div class="demo-container" role="region" aria-label="Démonstration scale">
+                <div>
+                    <button class="button-base button-scale-small" aria-label="Bouton avec scale 0.95">
+                        Scale 0.95
+                    </button>
+                    <p class="demo-label">Réduction</p>
+                </div>
+                <div>
+                    <button class="button-base button-scale-medium" aria-label="Bouton avec scale 1.05">
+                        Scale 1.05
+                    </button>
+                    <p class="demo-label">Agrandissement léger</p>
+                </div>
+                <div>
+                    <button class="button-base button-scale-large" aria-label="Bouton avec scale 1.15">
+                        Scale 1.15
+                    </button>
+                    <p class="demo-label">Agrandissement notable</p>
+                </div>
+                <div>
+                    <button class="button-base button-scale-xlarge" aria-label="Bouton avec scale 1.3">
+                        Scale 1.3
+                    </button>
+                    <p class="demo-label">Agrandissement important</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Transform: autres fonctions -->
+        <section class="demo-section">
+            <h2>3. Autres fonctions transform</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Autres fonctions transform">
+                <p><strong>Transform</strong> offre plusieurs fonctions de transformation :</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>rotate(deg)</code> - Rotation en degrés</li>
+                    <li><code>translate(x, y)</code> - Déplacement horizontal et vertical</li>
+                    <li><code>translateX()</code> / <code>translateY()</code> - Déplacement sur un seul axe</li>
+                    <li><code>skew(x, y)</code> - Inclinaison sur les axes X et Y</li>
+                </ul>
+            </div>
+            
+            <h3>Exemples de transformations</h3>
+            <div class="code-block">
+              <pre>
+<span class="keyword">.button-rotate</span><span class="pseudo">:hover</span> {
+  <span class="property">transform</span>: <span class="value">rotate(5deg) scale(1.05)</span>;
+}
+
+<span class="keyword">.button-translate</span><span class="pseudo">:hover</span> {
+  <span class="property">transform</span>: <span class="value">translateY(-10px)</span>;
+}
+
+<span class="keyword">.button-skew</span><span class="pseudo">:hover</span> {
+  <span class="property">transform</span>: <span class="value">skewX(-5deg)</span>;
+}
+ </pre>           
+
+</div>
+            
+            <p class="interactive-hint">👇 Explorez les différentes transformations</p>
+            
+            <div class="demo-container" role="region" aria-label="Démonstration transform functions">
+                <div>
+                    <button class="button-base button-rotate" aria-label="Bouton avec rotation">
+                        Rotate + Scale
+                    </button>
+                    <p class="demo-label">rotate(5deg) scale(1.05)</p>
+                </div>
+                <div>
+                    <button class="button-base button-translate" aria-label="Bouton avec translation">
+                        Translate Y
+                    </button>
+                    <p class="demo-label">translateY(-10px)</p>
+                </div>
+                <div>
+                    <button class="button-base button-skew" aria-label="Bouton avec skew">
+                        Skew X
+                    </button>
+                    <p class="demo-label">skewX(-5deg)</p>
+                </div>
+            </div>
+            
+            <div class="visual-guide">
+                <strong>💡 Conseil :</strong> Vous pouvez combiner plusieurs transformations en les séparant par des espaces : 
+                <code>transform: rotate(5deg) scale(1.1) translateY(-5px);</code>
+            </div>
+        </section>
+        
+        <!-- Timing Functions -->
+        <section class="demo-section">
+            <h2>4. Transition timing functions</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Timing functions">
+                <p><strong>Timing functions</strong> : Contrôlent la vitesse de progression de l'animation.</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>linear</code> - Vitesse constante du début à la fin</li>
+                    <li><code>ease</code> - Démarre lentement, accélère, puis ralentit (défaut)</li>
+                    <li><code>ease-in</code> - Démarre lentement, puis accélère</li>
+                    <li><code>ease-out</code> - Démarre rapidement, puis ralentit</li>
+                    <li><code>ease-in-out</code> - Démarre lentement, accélère au milieu, puis ralentit</li>
+                    <li><code>cubic-bezier()</code> - Courbe personnalisée</li>
+                </ul>
+            </div>
+            
+            <h3>Comparaison des timing functions</h3>
+            <div class="code-block">
+              <pre>
+<span class="keyword">.button-linear</span> {
+  <span class="property">transition</span>: <span class="value">all 0.5s linear</span>;
+}
+
+<span class="keyword">.button-ease</span> {
+  <span class="property">transition</span>: <span class="value">all 0.5s ease</span>;
+}
+
+<span class="keyword">.button-ease-in-out</span> {
+  <span class="property">transition</span>: <span class="value">all 0.5s ease-in-out</span>;
+}
+</pre>            
+</div>
+            
+            <p class="interactive-hint">👇 Survolez chaque bouton pour comparer le timing</p>
+            
+            <div class="demo-container" role="region" aria-label="Démonstration timing functions" style="flex-direction: column; align-items: stretch;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <button class="button-base button-linear" aria-label="Bouton avec timing linear" style="width: 150px;">
+                        Linear
+                    </button>
+                    <p class="demo-label" style="margin: 0;">Vitesse constante</p>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <button class="button-base button-ease" aria-label="Bouton avec timing ease" style="width: 150px;">
+                        Ease
+                    </button>
+                    <p class="demo-label" style="margin: 0;">Lent → rapide → lent (défaut)</p>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <button class="button-base button-ease-in" aria-label="Bouton avec timing ease-in" style="width: 150px;">
+                        Ease-in
+                    </button>
+                    <p class="demo-label" style="margin: 0;">Commence lentement</p>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <button class="button-base button-ease-out" aria-label="Bouton avec timing ease-out" style="width: 150px;">
+                        Ease-out
+                    </button>
+                    <p class="demo-label" style="margin: 0;">Termine lentement</p>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <button class="button-base button-ease-in-out" aria-label="Bouton avec timing ease-in-out" style="width: 150px;">
+                        Ease-in-out
+                    </button>
+                    <p class="demo-label" style="margin: 0;">Lent au début et à la fin</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Transitions multiples -->
+        <section class="demo-section">
+            <h2>5. Transitions sur propriétés multiples</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Transitions multiples">
+                <p><strong>Syntaxe pour propriétés multiples :</strong></p>
+                <p style="margin-top: 10px;">
+                    Au lieu d'utiliser <code>transition: all</code>, vous pouvez spécifier différentes durées et timings 
+                    pour chaque propriété CSS séparément.
+                </p>
+            </div>
+            
+            <h3>Code CSS</h3>
+            <div class="code-block">
+              <pre>
+<span class="keyword">.button</span> {
+  <span class="property">transition</span>: 
+    <span class="value">transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease</span>;
+}
+
+<span class="keyword">.button</span><span class="pseudo">:hover</span> {
+  <span class="property">background</span>: <span class="value">#8b5cf6</span>;
+  <span class="property">transform</span>: <span class="value">scale(1.1) rotate(3deg)</span>;
+  <span class="property">border-color</span>: <span class="value">#fbbf24</span>;
+  <span class="property">box-shadow</span>: <span class="value">0 15px 40px rgba(139, 92, 246, 0.5)</span>;
+}
+ 
+</pre>
+
+</div>
+            
+            <p class="interactive-hint">👇 Transition complexe avec plusieurs propriétés</p>
+            
+            <div class="demo-container" role="region" aria-label="Démonstration transitions multiples">
+                <div>
+                    <button class="button-base button-multi" aria-label="Bouton avec transitions multiples">
+                        Multi-transitions
+                    </button>
+                    <p class="demo-label">Transform + Background + Border + Shadow</p>
+                </div>
+            </div>
+            
+            <div class="note">
+                <strong>Performance :</strong> Pour de meilleures performances, privilégiez les propriétés qui n'affectent pas le layout : 
+                <code>transform</code>, <code>opacity</code>, <code>filter</code>. Évitez d'animer <code>width</code>, <code>height</code>, 
+                <code>margin</code> ou <code>padding</code> si possible.
+            </div>
+        </section>
+        
+        <!-- Effets avancés -->
+        <section class="demo-section">
+            <h2>6. Effets avancés et créatifs</h2>
+            
+            <h3>Collection d'effets interactifs</h3>
+            
+            <p class="interactive-hint">👇 Découvrez ces effets sophistiqués</p>
+            
+            <div class="demo-container" role="region" aria-label="Démonstration effets avancés">
+                <div>
+                    <button class="button-base button-glow" aria-label="Bouton avec effet glow">
+                        Glow effect
+                    </button>
+                    <p class="demo-label">Shadow + TranslateY</p>
+                </div>
+                
+                <div>
+                    <button class="button-base button-pulse" aria-label="Bouton avec effet pulse">
+                        Pulse effect
+                    </button>
+                    <p class="demo-label">Animation + transition</p>
+                </div>
+                
+                <div>
+                    <button class="button-base button-slide" aria-label="Bouton avec effet slide">
+                        Slide effect
+                    </button>
+                    <p class="demo-label">Pseudo-element ::before</p>
+                </div>
+                
+                <div>
+                    <button class="button-base button-3d" aria-label="Bouton avec effet 3D">
+                        3D effect
+                    </button>
+                    <p class="demo-label">Box-shadow + Position</p>
+                </div>
+            </div>
+            
+            <h3>Code : Effet glow</h3>
+            <div class="code-block">
+              <pre>
+<span class="keyword">.button-glow</span> {
+  <span class="property">box-shadow</span>: <span class="value">0 5px 15px rgba(102, 126, 234, 0.3)</span>;
+  <span class="property">transition</span>: <span class="value">all 0.3s ease</span>;
+}
+
+<span class="keyword">.button-glow</span><span class="pseudo">:hover</span> {
+  <span class="property">transform</span>: <span class="value">translateY(-5px)</span>;
+  <span class="property">box-shadow</span>: <span class="value">0 20px 40px rgba(102, 126, 234, 0.6)</span>;
+}
+            
+</pre>
+</div>
+            
+            <h3>Code : Effet 3D</h3>
+            <div class="code-block">
+              <pre>
+<span class="keyword">.button-3d</span> {
+  <span class="property">box-shadow</span>: <span class="value">0 6px 0 #92400e</span>;
+  <span class="property">transition</span>: <span class="value">all 0.1s ease</span>;
+  <span class="property">position</span>: <span class="value">relative</span>;
+  <span class="property">top</span>: <span class="value">0</span>;
+}
+
+<span class="keyword">.button-3d</span><span class="pseudo">:hover</span> {
+  <span class="property">top</span>: <span class="value">3px</span>;
+  <span class="property">box-shadow</span>: <span class="value">0 3px 0 #92400e</span>;
+}
+            
+</pre>
+</div>
+        </section>
+        
+        <!-- Cards avec transitions -->
+        <section class="demo-section">
+            <h2>7. Application : Cards interactives</h2>
+            
+            <p>Les transitions sont particulièrement efficaces sur les cartes (cards) pour créer des interfaces modernes et engageantes.</p>
+            
+            <div class="code-block">
+              <pre>
+<span class="keyword">.card</span> {
+  <span class="property">transition</span>: <span class="value">all 0.3s ease</span>;
+}
+
+<span class="keyword">.card</span><span class="pseudo">:hover</span> {
+  <span class="property">transform</span>: <span class="value">translateY(-10px) scale(1.02)</span>;
+  <span class="property">box-shadow</span>: <span class="value">0 20px 40px rgba(0,0,0,0.2)</span>;
+}
+            
+</pre>
+</div>
+            
+            <p class="interactive-hint">👇 Survolez les cartes pour voir l'effet</p>
+            
+            <div class="demo-container" role="region" aria-label="Démonstration cards" style="justify-content: space-around;">
+                <article class="card" role="article" aria-label="Card Formation">
+                    <h4>Formation Web</h4>
+                    <p>Apprenez les technologies modernes du web : HTML5, CSS3, JavaScript et plus encore.</p>
+                </article>
+                
+                <article class="card" role="article" aria-label="Card Projets">
+                    <h4>Projets pratiques</h4>
+                    <p>Développez des applications réelles pour construire votre portfolio professionnel.</p>
+                </article>
+                
+                <article class="card" role="article" aria-label="Card Certification">
+                    <h4>Certification</h4>
+                    <p>Obtenez une certification reconnue DWWM pour valoriser vos compétences.</p>
+                </article>
+            </div>
+        </section>
+        
+        <!-- Tableau récapitulatif -->
+        <section class="demo-section">
+            <h2>8. Tableau récapitulatif des propriétés</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Propriété</th>
+                        <th>Syntaxe</th>
+                        <th>Exemple</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>transition</code></td>
+                        <td>property duration timing delay</td>
+                        <td><code>all 0.3s ease 0s</code></td>
+                        <td>Définit l'animation de transition</td>
+                    </tr>
+                    <tr>
+                        <td><code>transform</code></td>
+                        <td>function(value)</td>
+                        <td><code>scale(1.1)</code></td>
+                        <td>Applique une transformation</td>
+                    </tr>
+                    <tr>
+                        <td><code>scale()</code></td>
+                        <td>scale(x) ou scale(x, y)</td>
+                        <td><code>scale(1.05)</code></td>
+                        <td>Change la taille</td>
+                    </tr>
+                    <tr>
+                        <td><code>rotate()</code></td>
+                        <td>rotate(angle)</td>
+                        <td><code>rotate(45deg)</code></td>
+                        <td>Rotation en degrés</td>
+                    </tr>
+                    <tr>
+                        <td><code>translate()</code></td>
+                        <td>translate(x, y)</td>
+                        <td><code>translateY(-10px)</code></td>
+                        <td>Déplacement X/Y</td>
+                    </tr>
+                    <tr>
+                        <td><code>skew()</code></td>
+                        <td>skew(x, y)</td>
+                        <td><code>skewX(10deg)</code></td>
+                        <td>Inclinaison</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- Bonnes pratiques -->
+        <section class="demo-section">
+            <h2>9. Bonnes pratiques et optimisation</h2>
+            
+            <h3>✅ Recommandations</h3>
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li><strong>Performance</strong> : Privilégiez <code>transform</code> et <code>opacity</code> pour les animations</li>
+                <li><strong>Durée</strong> : 0.2s à 0.4s pour les interactions, 0.5s à 1s pour les animations importantes</li>
+                <li><strong>Timing</strong> : <code>ease-out</code> pour les entrées, <code>ease-in</code> pour les sorties</li>
+                <li><strong>Subtilité</strong> : Des effets légers sont plus élégants (scale 1.05 plutôt que 1.5)</li>
+                <li><strong>Accessibilité</strong> : Respectez <code>prefers-reduced-motion</code> pour les utilisateurs sensibles</li>
+            </ul>
+            
+            <h3 style="margin-top: 25px;">⚠️ À éviter</h3>
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li>N'animez pas <code>width</code>, <code>height</code>, <code>margin</code> ou <code>padding</code> (coûteux)</li>
+                <li>Évitez les animations trop longues (> 1s) pour les interactions simples</li>
+                <li>Ne surchargez pas avec trop d'effets simultanés</li>
+                <li>N'utilisez pas <code>transition: all</code> en production (spécifiez les propriétés)</li>
+            </ul>
+            
+            <h3 style="margin-top: 25px;">Code : Respect de l'accessibilité</h3>
+            <div class="code-block">
+              <pre>
+<span class="comment">/* Désactive les animations pour les utilisateurs qui les désactivent */</span>
+<span class="pseudo">@media</span> (<span class="property">prefers-reduced-motion</span>: <span class="value">reduce</span>) {
+  <span class="keyword">*</span> {
+    <span class="property">animation-duration</span>: <span class="value">0.01ms !important</span>;
+    <span class="property">transition-duration</span>: <span class="value">0.01ms !important</span>;
+  }
+}
+</pre>            
+
+</div>
+            
+            <div class="visual-guide" style="margin-top: 20px;">
+                <strong>🎨 Cas d'usage recommandés :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Boutons</strong> : scale(1.05) + changement de couleur</li>
+                    <li><strong>Cards</strong> : translateY(-10px) + box-shadow</li>
+                    <li><strong>Menus</strong> : opacity + translateY pour les dropdowns</li>
+                    <li><strong>Images</strong> : scale(1.1) dans un conteneur overflow:hidden</li>
+                    <li><strong>Notifications</strong> : slideIn avec translateX + opacity</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Récapitulatif final -->
+        <section class="demo-section">
+            <h2>Récapitulatif</h2>
+            
+            <p>
+                Les <strong>transitions CSS3</strong> combinées avec <strong>transform</strong> constituent un outil puissant pour créer 
+                des interfaces web modernes, fluides et engageantes. <br> En maîtrisant ces propriétés, vous pouvez améliorer significativement 
+                l'expérience utilisateur sans recourir à JavaScript pour les animations simples.
+            </p>
+            
+            <h3 style="margin-top: 20px;">Points clés</h3>
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li><code>transition</code> contrôle la durée, le timing et les propriétés animées</li>
+                <li><code>transform</code> offre scale, rotate, translate, skew sans affecter le layout</li>
+                <li>Les timing functions (ease, linear, etc.) contrôlent l'accélération</li>
+                <li>Combinez plusieurs transformations pour des effets sophistiqués</li>
+                <li>Optimisez les performances en ciblant transform et opacity</li>
+                <li>Pensez à l'accessibilité avec prefers-reduced-motion</li>
+            </ul>
+            
+            <div class="note" style="margin-top: 20px;">
+                <strong>🎓 Pour aller plus loin :</strong> Explorez les animations CSS avec <code>@keyframes</code> pour des animations 
+                plus complexes, les transformations 3D avec <code>rotateX</code>, <code>rotateY</code> et <code>perspective</code>, 
+                et les propriétés avancées comme <code>will-change</code> pour optimiser les performances.
+            </div>
+        </section>
+    </main>
+    
+    <footer class="page-footer">
+        <p>&copy; 2026 <a href="https://www.mode83.fr" rel="noopener" aria-label="Site web MODE 83">MODE 83</a> - Centre de formation numérique à Draguignan</p>
+        <p>Formation DWWM - Développement Web</p>
+    </footer>
+</body>
+</html>
